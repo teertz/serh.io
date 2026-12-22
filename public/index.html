@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Serhii Chukhan · Founder &amp; CEO of Shapelab</title>
-    <meta name="description" content="Serhii Chukhan is the founder and CEO of Shapelab, a web, mobile and AI development agency in Tallinn, Estonia. 17+ years, 170+ projects, 100+ clients.">
+    <title>Serhii Chukhan · Founder &amp; CEO of Shapelab, Tallinn</title>
+    <meta name="description" content="Serhii (Sergei) Chukhan is the founder and CEO of Shapelab, a web, mobile and AI development agency in Tallinn, Estonia. 17+ years, 170+ projects.">
     <link rel="canonical" href="https://serh.io/">
     <meta name="theme-color" content="#0B2046">
 
@@ -29,52 +29,111 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "@id": "https://serh.io/#page",
-      "url": "https://serh.io/",
-      "name": "Serhii Chukhan · Founder & CEO of Shapelab",
-      "inLanguage": "en",
-      "dateModified": "2026-12-22",
-      "mainEntity": {
-        "@type": "Person",
-        "@id": "https://serh.io/#serhii",
-        "name": "Serhii Chukhan",
-        "givenName": "Serhii",
-        "familyName": "Chukhan",
-        "alternateName": "Sergei Chukhan",
-        "jobTitle": "Founder & CEO",
-        "description": "Founder and CEO of Shapelab, a web, mobile and AI development agency in Tallinn, Estonia.",
-        "url": "https://serh.io/",
-        "image": "https://serh.io/assets/img/serhii-chukhan-800.jpg",
-        "email": "mailto:sergei@shapelab.ee",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Tallinn",
-          "addressCountry": "EE"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://serh.io/#website",
+          "url": "https://serh.io/",
+          "name": "Serhii Chukhan",
+          "alternateName": "serh.io",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://serh.io/#serhii"
+          }
         },
-        "worksFor": {
+        {
+          "@type": "ProfilePage",
+          "@id": "https://serh.io/#page",
+          "url": "https://serh.io/",
+          "name": "Serhii Chukhan · Founder & CEO of Shapelab",
+          "isPartOf": {
+            "@id": "https://serh.io/#website"
+          },
+          "inLanguage": "en",
+          "dateCreated": "2016-10-13T00:00:00+03:00",
+          "dateModified": "2026-12-22T03:00:00+02:00",
+          "mainEntity": {
+            "@id": "https://serh.io/#serhii"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://serh.io/#serhii",
+          "name": "Serhii Chukhan",
+          "givenName": "Serhii",
+          "familyName": "Chukhan",
+          "alternateName": "Sergei Chukhan",
+          "jobTitle": "Founder & CEO",
+          "description": "Founder and CEO of Shapelab, a web, mobile and AI development agency in Tallinn, Estonia. Building software for clients for more than 17 years.",
+          "url": "https://serh.io/",
+          "image": {
+            "@type": "ImageObject",
+            "@id": "https://serh.io/#portrait",
+            "url": "https://serh.io/assets/img/serhii-chukhan-800.jpg",
+            "contentUrl": "https://serh.io/assets/img/serhii-chukhan-800.jpg",
+            "width": 800,
+            "height": 800,
+            "caption": "Serhii Chukhan, founder and CEO of Shapelab"
+          },
+          "email": "mailto:sergei@shapelab.ee",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Tallinn",
+            "addressCountry": "EE"
+          },
+          "worksFor": {
+            "@id": "https://shapelab.ee#organization"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Kryvyi Rih National University"
+          },
+          "knowsAbout": [
+            "Web development",
+            "Mobile app development",
+            "AI development",
+            "Software project takeover",
+            "Legacy modernisation",
+            "Software security",
+            "AWS",
+            "DevOps",
+            "Laravel",
+            "React",
+            "React Native"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/sergei-chukhan/",
+            "https://github.com/teertz"
+          ]
+        },
+        {
           "@type": "Organization",
           "@id": "https://shapelab.ee#organization",
           "name": "Shapelab",
           "legalName": "Shapelab OÜ",
-          "url": "https://shapelab.ee"
-        },
-        "knowsAbout": [
-          "Web development",
-          "Mobile app development",
-          "AI development",
-          "Software project takeover",
-          "Legacy modernisation",
-          "AWS",
-          "DevOps",
-          "Laravel",
-          "React",
-          "React Native"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/sergei-chukhan/"
-        ]
-      }
+          "url": "https://shapelab.ee",
+          "description": "Web, mobile and AI development agency in Tallinn, Estonia.",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Estonian Business Register code",
+            "value": "14274037"
+          },
+          "founder": {
+            "@id": "https://serh.io/#serhii"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Tallinn",
+            "addressCountry": "EE"
+          },
+          "sameAs": [
+            "https://clutch.co/profile/shapelab-o",
+            "https://www.linkedin.com/company/shapelab-o%C3%BC",
+            "https://www.instagram.com/shapelab.ee/",
+            "https://www.threads.com/@shapelab.ee"
+          ]
+        }
+      ]
     }
     </script>
 </head>
@@ -86,7 +145,10 @@
         <div class="wrap">
             <div class="bar">
                 <span class="domain">serh.io</span>
-                <a href="https://calendly.com/shapelab/30min?utm_source=serh.io&amp;utm_medium=referral" rel="noopener">Book a call</a>
+                <nav aria-label="Main">
+                    <a href="/about/">About</a>
+                    <a href="https://calendly.com/shapelab/30min?utm_source=serh.io&amp;utm_medium=referral" rel="noopener">Book a call</a>
+                </nav>
             </div>
 
             <div class="hero">
@@ -118,7 +180,7 @@
 
                     <div class="about-more">
                         <p>Today I&rsquo;m the founder and CEO of <a href="https://shapelab.ee">Shapelab</a>. Our senior engineers design and build web platforms and mobile apps, take over products other teams left behind, run them on AWS and build AI into them. Our clients are founders, product companies and agencies, from Sydney to San Francisco.</p>
-                        <p>When you write to Shapelab about a project, you talk to me directly. You get a clear view on scope, timeline and the right way to build it, and a written estimate before any work starts.</p>
+                        <p>When you write to Shapelab about a project, you talk to me directly. You get a clear view on scope, timeline and the right way to build it, and a written estimate before any work starts. <a href="/about/">More about me and how I got here</a>.</p>
                     </div>
 
                     <dl class="facts">
@@ -155,6 +217,35 @@
                 </ul>
             </section>
 
+            <section class="section" id="work" aria-labelledby="work-h">
+                <h2 id="work-h">Selected work</h2>
+                <div>
+                    <ul class="rows">
+                        <li><a href="https://shapelab.ee/work/dropship-ai">
+                        <strong>Dropship.ai: search across 614 million products</strong>
+                        <span>Built from nothing and run by our team for almost four years, with about 60 million products re-checked every day.</span>
+                    </a></li>
+                        <li><a href="https://shapelab.ee/work/maptive">
+                        <strong>A mapping platform used by large enterprises</strong>
+                        <span>Our team has been its back end since 2020. One server deployed to by hand became releases its customers never notice.</span>
+                    </a></li>
+                        <li><a href="https://shapelab.ee/work/kaia">
+                        <strong>An unfinished marketplace, taken to live payments</strong>
+                        <span>Two years of another developer&rsquo;s work that couldn&rsquo;t take real money. Five months after we took it over, it did.</span>
+                    </a></li>
+                        <li><a href="https://shapelab.ee/work/higbee-associates">
+                        <strong>A case platform for a US law firm</strong>
+                        <span>Planned for three to six months, the contract ran almost five years. The firm&rsquo;s existing system was never switched off.</span>
+                    </a></li>
+                        <li><a href="https://shapelab.ee/work/taobe-consulting">
+                        <strong>A compliance portal for cosmetics brands</strong>
+                        <span>Designed and built from scratch. The first working version took four weeks, and every change since is on record.</span>
+                    </a></li>
+                    </ul>
+                    <p class="more"><a href="https://shapelab.ee/work">All case studies on shapelab.ee</a></p>
+                </div>
+            </section>
+
             <section class="section" aria-labelledby="clients-h">
                 <h2 id="clients-h">What clients say</h2>
                 <div class="quotes">
@@ -177,25 +268,29 @@
                 <h2 id="writing-h">Writing</h2>
                 <div>
                     <ul class="posts">
+                        <li><a href="https://shapelab.ee/blog/laravel-ai-sdk">
+                            <span class="title">Laravel AI SDK: what it changes for your product</span>
+                            <time datetime="2026-12-21">21 Dec 2026</time>
+                        </a></li>
                         <li><a href="https://shapelab.ee/blog/codebase-audit">
                             <span class="title">What a codebase audit should contain, shown on a real report</span>
                             <time datetime="2026-12-18">18 Dec 2026</time>
+                        </a></li>
+                        <li><a href="https://shapelab.ee/blog/black-friday-preparation">
+                            <span class="title">Black Friday to New Year: your 13-week plan</span>
+                            <time datetime="2026-12-17">17 Dec 2026</time>
                         </a></li>
                         <li><a href="https://shapelab.ee/blog/switch-software-development-company">
                             <span class="title">How to switch software development company without losing a month</span>
                             <time datetime="2026-12-16">16 Dec 2026</time>
                         </a></li>
+                        <li><a href="https://shapelab.ee/blog/what-is-an-mcp-server">
+                            <span class="title">What is an MCP server? A guide for founders</span>
+                            <time datetime="2026-12-05">5 Dec 2026</time>
+                        </a></li>
                         <li><a href="https://shapelab.ee/blog/vibe-coding-security-check">
                             <span class="title">Vibe coding security: check your AI-built app before customers do</span>
                             <time datetime="2026-12-05">5 Dec 2026</time>
-                        </a></li>
-                        <li><a href="https://shapelab.ee/blog/php-8-2-end-of-life">
-                            <span class="title">PHP 8.2 reaches end of life on 31 December: what to do now</span>
-                            <time datetime="2026-12-01">1 Dec 2026</time>
-                        </a></li>
-                        <li><a href="https://shapelab.ee/blog/taking-over-a-software-product-first-three-weeks">
-                            <span class="title">Taking over a product from another team: the first three weeks</span>
-                            <time datetime="2026-11-28">28 Nov 2026</time>
                         </a></li>
                     </ul>
                     <p class="more"><a href="https://shapelab.ee/blog">All articles on the Shapelab blog</a></p>
@@ -214,7 +309,7 @@
 
             <footer class="wrap">
                 <div class="foot">
-                    <span>&copy; 2026 Serhii Chukhan</span>
+                    <span>&copy; 2026 Serhii Chukhan &middot; <a href="/about/">About</a></span>
                     <span>Founder &amp; CEO of <a href="https://shapelab.ee">Shapelab O&Uuml;</a>, Tallinn, Estonia</span>
                     <button type="button" class="linkish" id="cookie-settings" hidden>Cookie settings</button>
                 </div>

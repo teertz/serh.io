@@ -2,7 +2,7 @@
 
 Personal site of Serhii Chukhan, Founder & CEO of [Shapelab](https://shapelab.ee).
 
-Plain static files: one HTML page, one stylesheet and two small scripts, with no build step. The only third-party request is Google Analytics, and only after a visitor accepts. Everything that is served lives in `public/`.
+Plain static files: two HTML pages (home and `/about/`), one stylesheet and two small scripts, with no build step. The only third-party request is Google Analytics, and only after a visitor accepts. Everything that is served lives in `public/`.
 
 ## Deploying on Laravel Forge
 
@@ -16,7 +16,8 @@ Optional: to serve the custom not-found page, add `error_page 404 /404.html;` to
 
 ## Editing
 
-- Text and links: `public/index.html`. The structured data for search engines is the `application/ld+json` block in the `<head>`; keep it in step with the visible text.
+- Text and links: `public/index.html` and `public/about/index.html`. The structured data for search engines is the `application/ld+json` block in each `<head>`; the Person and Organization entries are the same on both pages, so change them together and keep them in step with the visible text.
+- `public/llms.txt` is a short plain-text summary for AI tools. Update it when the facts about Serhii or Shapelab change.
 - Look: `public/assets/css/site.css`. Navy opening and closing screens with a near-white page between them; the colours are the variables at the top of the file, with a second set for the device's dark setting. The design is deliberately separate from the Shapelab brand.
 - Motion: the navy opening shrinks into a card on scroll and the closing call screen grows out of a circle (CSS scroll-driven animations, used only where the browser supports them). `public/assets/js/site.js` adds two extras: the name's letters gain weight under the pointer, and the About statement lights up word by word. Everything is switched off for visitors who ask for reduced motion, and the page reads the same without the script.
 - Portrait: `public/assets/img/serhii-chukhan-800.jpg` plus two WebP sizes. To change it, replace all three from one square photo.
