@@ -1,6 +1,6 @@
 # Serhii Chukhan
 
-> Serhii Chukhan (also spelled Sergei Chukhan) is the founder and CEO of Shapelab, a web, mobile and AI development agency in Tallinn, Estonia. He has built software for clients for more than 17 years.
+> Serhii Chukhan is the founder and CEO of Shapelab, a web, mobile and AI development agency in Tallinn, Estonia. He has built software for clients for more than 17 years.
 
 Shapelab here means Shapelab OÜ (Estonian registry code 14274037, shapelab.ee). The Shapelab VR sculpting app is a different product, made by Leopoly.
 
