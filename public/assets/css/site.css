@@ -1,6 +1,6 @@
 /* serh.io — Serhii Chukhan.
-   One stylesheet and two small scripts, no build step.
-   Navy opening and closing screens, a quiet page between them. */
+   One stylesheet and three small scripts, no build step.
+   Tallinn's skyline opens and closes the page, with a quiet page between. */
 
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -24,7 +24,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --field: #10295A;
+    --field: #0C234D;
     --bg: #060C1A; --ink: #E6ECF8; --mute: #97A3BC;
     --line: rgba(230, 236, 248, .18);
     --hl: #DCE8FF; --on-hl: #0B2046;
@@ -131,6 +131,53 @@ a:hover { background: var(--hl); color: var(--on-hl); text-decoration-color: tra
 .portrait picture { display: block; height: 100%; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
 
+/* The portrait steps out of its circle: disc behind, person in front,
+   clipped only along the lower half of the circle. */
+.pop { position: relative; overflow: visible; border-radius: 0; }
+.disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #EEF4FF, #C5D7F8 62%, #9FBAEC);
+  box-shadow: 0 0 110px rgba(196, 215, 255, calc(.12 + .2 * var(--night)));
+}
+.portrait.pop picture {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 120%;
+  overflow: hidden; border-radius: 0 0 50% 50% / 0 0 41.667% 41.667%;
+}
+.portrait.pop img {
+  position: absolute; left: -8%; bottom: -1%; width: 116%; max-width: none; height: auto;
+}
+
+/* ---------- Tallinn: a layered skyline under the sky the city has right now ---------- */
+
+:root {
+  /* Night by default; the script moves these with the sun over Tallinn. */
+  --sky-top: #050E24; --sky-low: #24478B; --far: #1D3E7C; --mid: #13305F;
+  --night: 1; --evening: 1;
+  --mx: 0; --my: 0;                       /* pointer, -1 to 1 */
+}
+.top, .close { position: relative; }
+.top > .wrap, .close > .wrap { position: relative; z-index: 1; }
+.sky {
+  position: absolute; inset: 0 0 var(--ground) 0; overflow: clip; overflow-clip-margin: 0px;
+  background: linear-gradient(var(--sky-top), var(--sky-low));
+  pointer-events: none;
+}
+.top { --ground: 40%; }
+.sky svg { position: absolute; display: block; }
+.stars { inset: 0; width: 100%; height: 100%; fill: #DCE8FF; opacity: calc(var(--night) * .75); translate: calc(var(--mx) * -4px) calc(var(--my) * -3px); }
+.city { position: absolute; left: 50%; bottom: 0; width: max(108vw, 1120px); aspect-ratio: 1600 / 440; translate: -50% 0; }
+.city svg { inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; }
+.far { fill: var(--far); translate: calc(var(--mx) * -7px) calc(var(--my) * -3px); }
+.mid { fill: var(--mid); translate: calc(var(--mx) * -16px) calc(var(--my) * -5px); }
+.near { fill: var(--field); translate: calc(var(--mx) * -34px) calc(var(--my) * -8px + 1px); }
+.lamp-a, .lamp-b { fill: #FFD9A0; }
+.lamp-a { opacity: var(--evening); }
+.lamp-b { opacity: var(--night); }
+.pop .disc { translate: calc(var(--mx) * -6px) calc(var(--my) * -5px); }
+.pop img { translate: calc(var(--mx) * 9px) 0; }
+.bar .clock { position: absolute; left: 50%; translate: -50% 0; font-variant-numeric: tabular-nums; }
+.call .local { font-variant-numeric: tabular-nums; }
+
 /* ---------- Body ---------- */
 
 main { position: relative; z-index: 1; background: var(--bg); }
@@ -177,6 +224,25 @@ main .section:first-child { border-top: 0; }
 .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .facts dd { font-size: clamp(44px, 8.6vw, 136px); font-weight: 700; letter-spacing: -.06em; line-height: .9; margin-left: -.04em; }
 .facts dt { margin-top: 12px; font-size: 16px; color: var(--mute); }
+
+/* 614 million products: a flight through the catalogue, one point per 1,000.
+   Without WebGL or with reduced motion it is a still screen with the same text. */
+.scale { position: relative; background: #050E24; color: #DCE8FF; }
+.scale-view { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: clip; }
+.scale canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scale-text { position: relative; width: 100%; padding-block: clamp(40px, 6vw, 88px); }
+.scale-view::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, #050E24 4%, rgba(5, 14, 36, .82) 26%, rgba(5, 14, 36, 0) 62%);
+}
+.scale-text { z-index: 1; }
+.scale h2 { font-size: clamp(40px, 7.6vw, 116px); font-weight: 680; letter-spacing: -.052em; line-height: .92; margin-left: -.04em; }
+.scale h2 span { display: block; }
+.scale p { margin-top: clamp(20px, 2.4vw, 32px); max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; text-wrap: pretty; }
+.scale .btn { margin-top: clamp(20px, 2.4vw, 32px); border-color: currentColor; }
+.scale .btn:hover { background: #DCE8FF; color: #0B2046; }
+.live .found { color: #FFD9A0; opacity: var(--found, 0); }
+.live h2 span:first-child { translate: 0 calc((1 - var(--found, 0)) * var(--found-lines, 1) * .92em); }
 
 /* Services: each row links to its page on shapelab.ee and fills on hover. */
 .rows li { border-top: 1px solid var(--line); }
@@ -232,7 +298,10 @@ main .section:first-child { border-top: 0; }
 .close > .wrap { width: 100%; }
 .close a:hover { background: var(--on-field); color: var(--field); }
 
-.call { align-self: center; padding-block: clamp(64px, 10vw, 140px) clamp(40px, 6vw, 80px); }
+.call { align-self: center; padding-block: clamp(64px, 10vw, 140px) max(calc(200px + 3vw), 24vw); }
+.close > footer { background: var(--field); max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); }
+.close { --ground: 0px; }
+.close .city { bottom: 72px; }
 .call h2 { font-size: clamp(19px, 2vw, 26px); font-weight: 400; letter-spacing: -.015em; line-height: 1.3; max-width: 34ch; text-wrap: pretty; }
 .call .book {
   display: inline-block;
@@ -348,6 +417,40 @@ main .section:first-child { border-top: 0; }
     }
     @keyframes fold { to { border-radius: 56px; transform: scale(.84); } }
 
+    /* The opening flies into the city: near roofs rush up, the far hill barely moves. */
+    .top .near, .top .mid, .top .far { animation: linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .top .near { animation-name: push-near; }
+    .top .mid { animation-name: push-mid; }
+    .top .far { animation-name: push-far; }
+    @keyframes push-near { to { scale: 1.6; } }
+    @keyframes push-mid { to { scale: 1.26; } }
+    @keyframes push-far { to { scale: 1.08; } }
+
+    /* The letters of the name sit at different depths and drift apart. */
+    .js .hero .ch {
+      animation: settle .9s var(--ease) backwards, drift linear both;
+      animation-delay: calc(var(--n) * 45ms + 80ms), 0s;
+      animation-duration: .9s, auto;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100vh;
+    }
+    @keyframes drift { to { translate: 0 calc(var(--z, 0) * -22vh); } }
+
+    /* The same city rises, layer by layer, behind the last screen. */
+    .close .near, .close .mid, .close .far { animation: linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .close-stage { view-timeline: --closing; }
+    .close .near, .close .mid, .close .far { animation-timeline: --closing; animation-range: entry 10% contain 0%; }
+    .close .near { animation-name: rise-near; }
+    .close .mid { animation-name: rise-mid; }
+    .close .far { animation-name: rise-far; }
+    @keyframes rise-near { from { transform: translateY(20%); } }
+    @keyframes rise-mid { from { transform: translateY(60%); } }
+    @keyframes rise-far { from { transform: translateY(105%); } }
+
+    /* Figures put on weight as they come into view. */
+    .facts dd { animation: heavier linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    @keyframes heavier { from { font-weight: 200; } }
+
     .close {
       animation: unfold linear both;
       animation-timeline: view();
@@ -367,6 +470,18 @@ main .section:first-child { border-top: 0; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+/* Moving between Home and About, the portrait travels to its new place. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .portrait { view-transition-name: portrait; }
+}
+
+@media (min-width: 821px) {
+  .section h2 { position: sticky; top: 28px; align-self: start; }
+}
+.live.scale { height: 340vh; }
+.live .scale-view { position: sticky; top: 0; }
+
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 820px) {
@@ -381,6 +496,13 @@ main .section:first-child { border-top: 0; }
   .posts a { flex-direction: column; }
   .page-head { grid-template-columns: minmax(0, 1fr); }
   .glance > div, .topics { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .top { --ground: 52%; }
+  .bar .clock { display: none; }
+  .live.scale { height: 260vh; --found-lines: 2; }
+  .close .city { bottom: 128px; }
 }
 
 @media (max-width: 420px) {
