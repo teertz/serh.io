@@ -229,7 +229,7 @@ main .section:first-child { border-top: 0; }
    Without WebGL or with reduced motion it is a still screen with the same text. */
 .scale { position: relative; background: #050E24; color: #DCE8FF; }
 .scale-view { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: clip; }
-.scale canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scale canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .3s linear; }
 .scale-text { position: relative; width: 100%; padding-block: clamp(40px, 6vw, 88px); }
 .scale-view::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
