@@ -62,7 +62,8 @@
     legend.hidden = false;
   }
   function start() {
-    gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+    /* The buffer is kept because drawing stops when nothing moves; Safari would blank it. */
+    gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!gl) return false;
     prog = gl.createProgram();
     gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
@@ -94,6 +95,7 @@
     gl.uniform1f(u.t, shown); gl.uniform2f(u.m, mx, my);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, 614000000 / per);
+    canvas.style.opacity = 1;                  /* hidden until there is something to show */
     stage.style.setProperty('--found', Math.min(1, Math.max(0, (shown - .66) / .14)).toFixed(3));
   }
   /* Draws only while something moves, and only while the stage is on screen. */
@@ -104,7 +106,7 @@
     draw();
     /* A graphics card that can't keep up gets ten times fewer points. */
     if (last && per === 1000) {
-      slow = now - last > 34 ? slow + 1 : Math.max(0, slow - .5);
+      slow = now - last > 120 ? slow + 5 : now - last > 34 ? slow + 1 : Math.max(0, slow - .5);
       if (slow > 14) { per = 10000; size(); label(); }
     }
     last = now;
