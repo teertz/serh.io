@@ -2,7 +2,7 @@
 
 Personal site of Serhii Chukhan, Founder & CEO of [Shapelab](https://shapelab.ee).
 
-Plain static files: one HTML page, one stylesheet and one small script, with no build step and no third-party requests. Everything that is served lives in `public/`.
+Plain static files: one HTML page, one stylesheet and two small scripts, with no build step. The only third-party request is Google Analytics, and only after a visitor accepts. Everything that is served lives in `public/`.
 
 ## Deploying on Laravel Forge
 
@@ -20,6 +20,7 @@ Optional: to serve the custom not-found page, add `error_page 404 /404.html;` to
 - Look: `public/assets/css/site.css`. Navy opening and closing screens with a near-white page between them; the colours are the variables at the top of the file, with a second set for the device's dark setting. The design is deliberately separate from the Shapelab brand.
 - Motion: the navy opening shrinks into a card on scroll and the closing call screen grows out of a circle (CSS scroll-driven animations, used only where the browser supports them). `public/assets/js/site.js` adds two extras: the name's letters gain weight under the pointer, and the About statement lights up word by word. Everything is switched off for visitors who ask for reduced motion, and the page reads the same without the script.
 - Portrait: `public/assets/img/serhii-chukhan-800.jpg` plus two WebP sizes. To change it, replace all three from one square photo.
+- Analytics: Google Analytics 4, measurement ID `G-WLE0S6MVP5`, in `public/assets/js/consent.js`. It loads only after "Accept" and only on serh.io; "Cookie settings" in the footer reopens the choice. Call-booking and email clicks are sent as `book_call_click` and `email_click`.
 - The main contact action is the Calendly link; it appears three times in `index.html` with `utm_source=serh.io`.
 - The article list under "Writing" is hand-picked; swap entries when newer posts should lead.
 - After a change, update `lastmod` in `public/sitemap.xml` and `dateModified` in the structured data.

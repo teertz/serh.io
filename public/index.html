@@ -24,6 +24,7 @@
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css">
     <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/consent.js" defer></script>
 
     <script type="application/ld+json">
     {
@@ -33,7 +34,7 @@
       "url": "https://serh.io/",
       "name": "Serhii Chukhan · Founder & CEO of Shapelab",
       "inLanguage": "en",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "mainEntity": {
         "@type": "Person",
         "@id": "https://serh.io/#serhii",
@@ -215,9 +216,18 @@
                 <div class="foot">
                     <span>&copy; 2026 Serhii Chukhan</span>
                     <span>Founder &amp; CEO of <a href="https://shapelab.ee">Shapelab O&Uuml;</a>, Tallinn, Estonia</span>
+                    <button type="button" class="linkish" id="cookie-settings" hidden>Cookie settings</button>
                 </div>
             </footer>
         </div>
     </div>
+
+    <section class="consent" id="consent" aria-label="Cookie choice" hidden>
+        <p>May I use Google Analytics cookies to see how this page is used? You can change your answer in the footer.</p>
+        <div class="consent-actions">
+            <button type="button" data-consent="yes">Accept</button>
+            <button type="button" data-consent="no">Decline</button>
+        </div>
+    </section>
 </body>
 </html>

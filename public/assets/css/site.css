@@ -1,5 +1,5 @@
 /* serh.io — Serhii Chukhan.
-   One stylesheet and one small script, no build step.
+   One stylesheet and two small scripts, no build step.
    Navy opening and closing screens, a quiet page between them. */
 
 @font-face {
@@ -252,6 +252,51 @@ main .section:first-child { border-top: 0; }
   font-size: 15px;
 }
 
+.linkish {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; cursor: pointer;
+}
+.linkish:hover { background: var(--on-field); color: var(--field); text-decoration-color: transparent; }
+
+/* ---------- Cookie choice ---------- */
+
+.consent {
+  position: fixed; z-index: 20;
+  left: var(--gutter); bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(440px, calc(100vw - 2 * var(--gutter)));
+  padding: 20px; border-radius: 20px;
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px rgba(4, 12, 30, .28);
+}
+.consent p { font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.consent-actions { display: flex; gap: 10px; margin-top: 16px; }
+.consent button {
+  flex: 1; min-height: 44px; padding: 8px 20px; border-radius: 999px;
+  border: 1.5px solid currentColor; background: transparent; color: var(--ink);
+  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.consent button:hover { background: var(--hl); color: var(--on-hl); }
+/* Wide screens: a slim strip, so the call button above it stays clear. */
+@media (min-width: 821px) {
+  .consent {
+    left: 50%; transform: translateX(-50%); bottom: 12px;
+    width: max-content; max-width: calc(100vw - 2 * var(--gutter));
+    display: flex; align-items: center; gap: 20px;
+    padding: 7px 8px 7px 22px; border-radius: 999px;
+  }
+  .consent p { font-size: 15px; line-height: 1.3; }
+  .consent-actions { margin-top: 0; }
+  .consent button { min-height: 40px; padding: 6px 18px; font-size: 15px; }
+}
+@media (max-width: 820px) {
+  .consent { padding: 14px; bottom: max(10px, env(safe-area-inset-bottom)); }
+  .consent p { font-size: 15px; line-height: 1.35; }
+  .consent-actions { margin-top: 10px; }
+}
+[hidden] { display: none !important; }
+
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -308,7 +353,7 @@ main .section:first-child { border-top: 0; }
 
 @media print {
   .top, .close { min-height: 0; }
-  .actions, .skip { display: none; }
+  .actions, .skip, .consent, .linkish { display: none; }
 }
 
 /* ---------- 404 ---------- */
